@@ -1,0 +1,16 @@
+services:
+  postgres-db:
+    image: postgres:latest
+    container_name: postgres-db
+    environment:
+      POSTGRES_USER: app-test
+      POSTGRES_PASSWORD: "12345678"
+      POSTGRES_DB: "app-test-db"
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata_new:/var/lib/postgresql
+
+volumes:
+  pgdata_new:
+    driver: local
